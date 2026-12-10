@@ -1,0 +1,6 @@
+{
+  "name": "Spring Security JWT Auth Workbench",
+  "description": "Level 4 Spring Security stateless JWT authentication, constant-time HMAC verification, role-based middleware, MockMvc tests, and interactive API security sandbox.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

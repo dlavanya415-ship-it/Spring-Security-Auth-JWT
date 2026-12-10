@@ -1,0 +1,4 @@
+app:
+  jwt:
+    # Production requires an externalized secret >= 32 bytes via JWT_SECRET.
+    require-configured-secret: true

@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: library-jwt-security
+
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %-5level [%X{requestId:-none}] %logger{36} - %msg%n"
+  level:
+    com.library.security: INFO
+    org.springframework.security: WARN
+
+app:
+  jwt:
+    # Provide at least 32 characters (256 bits) via JWT_SECRET in production.
+    # When require-configured-secret is false (dev/test), omitted secret uses an ephemeral CSPRNG key.
+    secret: ${JWT_SECRET:}
+    require-configured-secret: ${JWT_REQUIRE_CONFIGURED_SECRET:false}
+    issuer: ${JWT_ISSUER:library-auth-service}
+    audience: ${JWT_AUDIENCE:library-api}
+    expiration-seconds: ${JWT_EXPIRATION_SECONDS:3600}
+    clock-skew-seconds: ${JWT_CLOCK_SKEW_SECONDS:30}
+    max-token-length: ${JWT_MAX_TOKEN_LENGTH:4096}
